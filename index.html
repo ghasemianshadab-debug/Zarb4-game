@@ -6,8 +6,8 @@
   <title>بازی جدول ضرب ۴</title>
   <style>
     :root {
-      --card: rgba(255, 255, 255, 0.94);
-      --ink: #1e293b;
+      --card: rgba(255, 255, 255, 0.95);
+      --ink: #0f172a;
       --muted: #64748b;
       --accent: #2563eb;
       --accent-2: #ec4899;
@@ -60,12 +60,12 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       background: var(--card);
-      backdrop-filter: blur(10px);
-      border-radius: 24px;
+      backdrop-filter: blur(12px);
+      border-radius: 26px;
       padding: 22px 20px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.14);
     }
 
     .top-bar {
@@ -87,12 +87,15 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
+
+    .pill:hover { transform: translateY(-1px); border-color: var(--accent); }
 
     h1 {
       margin: 4px 0 6px;
       text-align: center;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       color: #1d4ed8;
     }
 
@@ -115,6 +118,7 @@
       font-size: 1rem;
       margin-bottom: 12px;
       outline: none;
+      background: #fff;
     }
 
     .field:focus { border-color: var(--accent); }
@@ -129,25 +133,29 @@
       color: #fff;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
     }
 
     .question-box {
       text-align: center;
-      font-size: 2.1rem;
+      font-size: 2.35rem;
       font-weight: 900;
       margin: 8px 0 12px;
       direction: ltr;
       unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 3px;
+      color: #0f172a;
     }
 
     .group-caption {
       text-align: center;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: #334155;
       background: #f1f5f9;
       border-radius: 12px;
-      padding: 7px 12px;
+      padding: 8px 12px;
       margin-bottom: 10px;
     }
 
@@ -173,6 +181,7 @@
       gap: 4px;
       min-width: 68px;
       justify-items: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     .options-grid {
@@ -188,22 +197,51 @@
       color: var(--ink);
       border-radius: 16px;
       padding: 16px 8px;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 900;
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
       direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
     }
 
-    .option-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .option-btn.correct { background: #dcfce7; border-color: var(--ok); color: #14532d; }
-    .option-btn.wrong { background: #fee2e2; border-color: var(--bad); color: #7f1d1d; }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--ok);
+      color: #14532d;
+      animation: popOk 0.35s ease;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--bad);
+      color: #7f1d1d;
+      animation: shakeBad 0.35s ease;
+    }
+
+    @keyframes popOk {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeBad {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
 
     .feedback {
       min-height: 32px;
       text-align: center;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       margin-top: 6px;
     }
 
@@ -226,7 +264,7 @@
     .footer {
       margin-top: 18px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
   </style>
@@ -252,8 +290,8 @@
 
     <section class="screen" id="gameScreen">
       <div class="status" id="hud">بازیکن: - | امتیاز: 0 | سؤال 1 از 10</div>
-      <div class="question-box" id="questionText">4 × 1 = ?</div>
-      <div class="group-caption" id="groupCaption">۱ دستهٔ ۴تایی</div>
+      <div class="question-box" id="questionText"><bdi>4</bdi> × <bdi>1</bdi></div>
+      <div class="group-caption" id="groupCaption">تعداد دسته‌ها: 1 دستهٔ 4تایی (🎈)</div>
       <div class="groups-area" id="groupsArea"></div>
       <div class="options-grid" id="optionsGrid"></div>
       <div class="feedback" id="feedback"></div>
@@ -278,6 +316,7 @@
     const totalQuestions = 10;
 
     let audioCtx = null;
+    let noiseBuffer = null;
     let soundEnabled = true;
     let themeIndex = 0;
     let playerName = "بازیکن";
@@ -305,10 +344,45 @@
       if (!Ctx) return null;
       if (!audioCtx) audioCtx = new Ctx();
       if (audioCtx.state === "suspended") audioCtx.resume();
+
+      if (!noiseBuffer) {
+        const length = Math.floor(audioCtx.sampleRate * 0.35);
+        noiseBuffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+      }
       return audioCtx;
     }
 
-    function playTone(freq, duration, type = "sine", delay = 0, gainVal = 0.14) {
+    function playClap(delay = 0, volume = 0.45) {
+      const ctx = ensureAudio();
+      if (!ctx || !noiseBuffer) return;
+      const start = ctx.currentTime + delay;
+
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1650, start);
+      filter.Q.setValueAtTime(1.1, start);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(volume, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.11);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      src.start(start);
+      src.stop(start + 0.12);
+    }
+
+    function playTone(freq, duration, type = "triangle", delay = 0, gainVal = 0.2) {
       const ctx = ensureAudio();
       if (!ctx) return;
       const start = ctx.currentTime + delay;
@@ -326,15 +400,20 @@
     }
 
     function playCheer() {
-      playTone(523.25, 0.14, "triangle", 0, 0.16);
-      playTone(659.25, 0.14, "triangle", 0.1, 0.16);
-      playTone(783.99, 0.24, "triangle", 0.2, 0.18);
-      playTone(1046.5, 0.35, "sine", 0.32, 0.14);
+      playClap(0.0, 0.45);
+      playClap(0.12, 0.42);
+      playClap(0.24, 0.48);
+      playClap(0.36, 0.5);
+      playTone(523.25, 0.16, "triangle", 0.02, 0.22);
+      playTone(659.25, 0.16, "triangle", 0.14, 0.22);
+      playTone(783.99, 0.26, "triangle", 0.26, 0.24);
+      playTone(1046.5, 0.38, "sine", 0.38, 0.2);
     }
 
     function playWrong() {
-      playTone(260, 0.18, "sawtooth", 0, 0.11);
-      playTone(195, 0.26, "sawtooth", 0.14, 0.11);
+      playTone(300, 0.16, "sawtooth", 0, 0.16);
+      playTone(210, 0.24, "sawtooth", 0.15, 0.16);
+      playTone(155, 0.28, "triangle", 0.3, 0.16);
     }
 
     function showScreen(el) {
@@ -367,7 +446,7 @@
 
     function renderGroups(count) {
       const icon = themes[themeIndex];
-      groupCaption.textContent = `تعداد دسته‌ها: ${count} دستهٔ ۴تایی (${icon})`;
+      groupCaption.innerHTML = `تعداد دسته‌ها: <bdi>${count}</bdi> دستهٔ <bdi>4</bdi>تایی (${icon})`;
       groupsArea.innerHTML = "";
       for (let i = 0; i < count; i++) {
         const card = document.createElement("div");
@@ -387,8 +466,8 @@
       feedback.className = "feedback";
 
       const q = questions[qIndex];
-      hud.textContent = `بازیکن: ${playerName} | امتیاز: ${score} | سؤال ${qIndex + 1} از ${totalQuestions}`;
-      questionText.textContent = `4 × ${q.mult} = ?`;
+      hud.innerHTML = `بازیکن: ${playerName} | امتیاز: <bdi>${score}</bdi> | سؤال <bdi>${qIndex + 1}</bdi> از <bdi>${totalQuestions}</bdi>`;
+      questionText.innerHTML = `<bdi>4</bdi> × <bdi>${q.mult}</bdi>`;
       renderGroups(q.mult);
 
       const choices = buildChoices(q.answer);
@@ -398,7 +477,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-btn";
-        btn.textContent = String(val);
+        btn.innerHTML = `<bdi>${val}</bdi>`;
         btn.addEventListener("click", () => handleAnswer(val, q.answer, btn));
         optionsGrid.appendChild(btn);
       });
@@ -418,12 +497,12 @@
       if (selected === correct) {
         score += 10;
         btn.classList.add("correct");
-        feedback.textContent = `آفرین ${playerName}! عالی جواب دادی 🎉`;
+        feedback.textContent = `آفرین ${playerName}! عالی جواب دادی 👏`;
         feedback.className = "feedback ok";
         playCheer();
       } else {
         btn.classList.add("wrong");
-        feedback.textContent = `ایراد نداره! جواب درست ${correct} بود.`;
+        feedback.innerHTML = `ایراد نداره! جواب درست <bdi>${correct}</bdi> بود.`;
         feedback.className = "feedback bad";
         playWrong();
       }
@@ -435,10 +514,10 @@
         } else {
           showScreen(endScreen);
           document.getElementById("endTitle").textContent = `پایان بازی، ${playerName}!`;
-          document.getElementById("endSummary").textContent = `امتیاز نهایی تو: ${score} از ${totalQuestions * 10}`;
+          document.getElementById("endSummary").innerHTML = `امتیاز نهایی تو: <bdi>${score}</bdi> از <bdi>${totalQuestions * 10}</bdi>`;
           playCheer();
         }
-      }, 1150);
+      }, 1250);
     }
 
     document.getElementById("startBtn").addEventListener("click", () => {
