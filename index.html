@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بازی جدول ضرب ۴</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f7fb; color: #1e293b; display: flex; min-height: 100vh; margin: 0; align-items: center; justify-content: center; padding: 16px; }
+    .card { background: #fff; border-radius: 16px; padding: 24px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,.08); text-align: center; }
+    .q { font-size: 2rem; font-weight: 700; margin: 16px 0; }
+    input { width: 120px; font-size: 1.4rem; text-align: center; padding: 8px; border: 2px solid #cbd5e1; border-radius: 10px; }
+    button { margin-top: 12px; background: #2563eb; color: #fff; border: 0; border-radius: 10px; padding: 12px 24px; font-size: 1rem; cursor: pointer; }
+    .msg { min-height: 28px; margin-top: 12px; font-weight: 600; }
+    footer { margin-top: 20px; font-size: .85rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>بازی جدول ضرب ۴</h1>
+    <div>امتیاز: <span id="score">0</span> | سؤال <span id="num">1</span> از ۱۰</div>
+    <div class="q" id="question">4 × 1 = ?</div>
+    <input type="number" id="ans" inputmode="numeric" autocomplete="off" />
+    <br />
+    <button id="submitBtn">ثبت پاسخ</button>
+    <div class="msg" id="msg"></div>
+    <footer>طراح: شاداب قاسمیان</footer>
+  </div>
+  <script>
+    let idx = 0, score = 0;
+    const order = [1,2,3,4,5,6,7,8,9,10].sort(() => Math.random() - 0.5);
+    const qEl = document.getElementById('question'), ansEl = document.getElementById('ans'), msgEl = document.getElementById('msg'), scoreEl = document.getElementById('score'), numEl = document.getElementById('num'), btn = document.getElementById('submitBtn');
+    function render() {
+      if (idx >= order.length) {
+        qEl.textContent = 'تمام شد!';
+        ansEl.style.display = 'none';
+        btn.textContent = 'بازی دوباره';
+        btn.onclick = () => location.reload();
+        return;
+      }
+      numEl.textContent = idx + 1;
+      qEl.textContent = `4 × ${order[idx]} = ?`;
+      ansEl.value = '';
+      ansEl.focus();
+    }
+    btn.onclick = () => {
+      if (idx >= order.length) return;
+      const val = Number(ansEl.value);
+      if (val === 4 * order[idx]) { score += 10; scoreEl.textContent = score; msgEl.textContent = 'آفرین! درست بود'; msgEl.style.color = '#16a34a'; }
+      else { msgEl.textContent = `پاسخ درست ${4 * order[idx]} بود`; msgEl.style.color = '#dc2626'; }
+      idx++;
+      setTimeout(() => { msgEl.textContent = ''; render(); }, 700);
+    };
+    render();
+  </script>
+</body>
+</html>
