@@ -6,411 +6,459 @@
   <title>بازی جدول ضرب ۴</title>
   <style>
     :root {
-      --card: rgba(255, 255, 255, 0.92);
+      --card: rgba(255, 255, 255, 0.94);
       --ink: #1e293b;
       --muted: #64748b;
       --accent: #2563eb;
       --accent-2: #ec4899;
       --ok: #16a34a;
       --bad: #dc2626;
+      --border: #e2e8f0;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      min-height: 100dvh;
+      min-height: 100vh;
       font-family: system-ui, -apple-system, "Vazirmatn", sans-serif;
       color: var(--ink);
-      display: grid;
-      place-items: center;
+      background: linear-gradient(135deg, #dbeafe 0%, #fce7f3 50%, #fef9c3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 16px;
-      background: linear-gradient(-45deg, #ffecd2, #fcb69f, #a1c4fd, #c2e9fb, #fbc2eb);
-      background-size: 400% 400%;
-      animation: bgMove 14s ease infinite;
       overflow-x: hidden;
     }
 
-    @keyframes bgMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .bubble {
+    .bg-shapes {
       position: fixed;
-      border-radius: 999px;
-      opacity: 0.28;
+      inset: 0;
       pointer-events: none;
-      animation: floatUp 12s linear infinite;
+      overflow: hidden;
       z-index: 0;
     }
 
-    @keyframes floatUp {
-      from { transform: translateY(110vh) scale(0.8); }
-      to { transform: translateY(-20vh) scale(1.15); }
+    .bg-shapes span {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.22;
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .bg-shapes span:nth-child(1) { top: 8%; left: 10%; animation-delay: 0s; }
+    .bg-shapes span:nth-child(2) { top: 20%; right: 12%; animation-delay: 1.5s; }
+    .bg-shapes span:nth-child(3) { bottom: 18%; left: 14%; animation-delay: 3s; }
+    .bg-shapes span:nth-child(4) { bottom: 12%; right: 10%; animation-delay: 4.5s; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
     }
 
     .app {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
       background: var(--card);
       backdrop-filter: blur(10px);
       border-radius: 24px;
-      padding: 22px 20px 18px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      padding: 22px 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
     }
 
-    .topbar {
+    .top-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .pill {
-      background: #f1f5f9;
-      border: none;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
+      border: 1px solid var(--border);
+      background: #fff;
       color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     h1 {
       margin: 4px 0 6px;
       text-align: center;
-      font-size: 26px;
-      background: linear-gradient(90deg, #2563eb, #db2777);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 1.65rem;
+      color: #1d4ed8;
     }
 
-    .meta {
+    .status {
       text-align: center;
-      font-size: 14px;
       color: var(--muted);
+      font-size: 0.95rem;
       margin-bottom: 14px;
+      font-weight: 600;
     }
 
     .screen { display: none; }
     .screen.active { display: block; }
 
-    label {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    input[type="text"],
-    input[type="number"] {
+    .field {
       width: 100%;
       padding: 13px 14px;
-      font-size: 18px;
-      text-align: center;
+      border: 2px solid var(--border);
       border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      outline: none;
-      background: #fff;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-
-    input:focus {
-      border-color: var(--accent);
-      transform: scale(1.01);
-    }
-
-    .btn {
-      width: 100%;
-      margin-top: 12px;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 14px;
-      font-size: 17px;
-      font-weight: 700;
-      color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.25);
-    }
-
-    .btn:active { transform: scale(0.98); }
-
-    .question {
-      text-align: center;
-      font-size: 32px;
-      font-weight: 800;
-      margin: 10px 0 12px;
-      direction: ltr;
-    }
-
-    .groups-box {
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 16px;
-      padding: 10px;
+      font-size: 1rem;
       margin-bottom: 12px;
+      outline: none;
+    }
+
+    .field:focus { border-color: var(--accent); }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      cursor: pointer;
+    }
+
+    .question-box {
+      text-align: center;
+      font-size: 2.1rem;
+      font-weight: 900;
+      margin: 8px 0 12px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .group-caption {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 7px 12px;
+      margin-bottom: 10px;
+    }
+
+    .groups-area {
+      border: 2px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      min-height: 64px;
+      gap: 10px;
+      background: #f8fafc;
+      margin-bottom: 16px;
     }
 
-    .groups-box.hidden { display: none; }
-
-    .group {
+    .group-card {
       background: #fff;
-      border: 2px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 3px;
-      font-size: 16px;
-      animation: pop 0.25s ease;
+      gap: 4px;
+      min-width: 68px;
+      justify-items: center;
     }
 
-    @keyframes pop {
-      from { transform: scale(0.8); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
     }
+
+    .option-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 16px 8px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      direction: ltr;
+    }
+
+    .option-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .option-btn.correct { background: #dcfce7; border-color: var(--ok); color: #14532d; }
+    .option-btn.wrong { background: #fee2e2; border-color: var(--bad); color: #7f1d1d; }
 
     .feedback {
-      min-height: 28px;
+      min-height: 32px;
       text-align: center;
-      font-weight: 700;
-      margin-top: 10px;
-      font-size: 15px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      margin-top: 6px;
     }
 
-    .ok { color: var(--ok); }
-    .bad { color: var(--bad); }
+    .feedback.ok { color: var(--ok); }
+    .feedback.bad { color: var(--bad); }
 
-    .summary {
+    .result-box {
       text-align: center;
-      padding: 8px 0 4px;
+      padding: 14px 6px;
     }
 
-    .score-big {
-      font-size: 38px;
-      font-weight: 900;
-      color: var(--accent);
-      margin: 6px 0;
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
     }
 
-    footer {
-      margin-top: 16px;
+    .actions-row button { flex: 1; }
+
+    .footer {
+      margin-top: 18px;
       text-align: center;
-      font-size: 13px;
+      font-size: 0.85rem;
       color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="bubble" style="width:90px;height:90px;left:8%;background:#38bdf8;animation-duration:13s;"></div>
-  <div class="bubble" style="width:130px;height:130px;left:72%;background:#f472b6;animation-duration:16s;animation-delay:-5s;"></div>
-  <div class="bubble" style="width:70px;height:70px;left:42%;background:#facc15;animation-duration:11s;animation-delay:-8s;"></div>
+  <div class="bg-shapes" aria-hidden="true">
+    <span>🎈</span><span>⭐</span><span>🎈</span><span>✨</span>
+  </div>
 
   <main class="app">
-    <div class="topbar">
+    <div class="top-bar">
+      <button class="pill" id="themeBtn" type="button">🧩 دسته‌های شکل</button>
       <button class="pill" id="soundBtn" type="button">🔊 صدا روشن</button>
-      <button class="pill" id="shapesBtn" type="button">🧩 دسته‌های شکل</button>
     </div>
 
     <h1>بازی جدول ضرب ۴</h1>
 
-    <!-- صفحه ورود نام -->
     <section class="screen active" id="startScreen">
-      <p class="meta">قبل از شروع، نام خودت را بنویس تا امتیازت ثبت شود.</p>
-      <label for="playerInput">نام بازیکن</label>
-      <input type="text" id="playerInput" placeholder="مثلاً: شاداب" maxlength="24" />
-      <button class="btn" id="startBtn" type="button">شروع بازی</button>
+      <p class="status">نام بازیکن را وارد کن تا بازی سه‌گزینه‌ای شروع شود.</p>
+      <input class="field" id="playerInput" type="text" maxlength="20" placeholder="مثلاً: درنا" />
+      <button class="btn-primary" id="startBtn" type="button">شروع بازی</button>
     </section>
 
-    <!-- صفحه بازی -->
     <section class="screen" id="gameScreen">
-      <div class="meta" id="statusText">بازیکن: - | امتیاز: 0 | سؤال 1 از 10</div>
-      <div class="question" id="questionText">4 × 4 = ?</div>
-      <div class="groups-box" id="groupsBox" aria-label="نمایش دسته‌های شکل"></div>
-      <form id="answerForm">
-        <input
-          type="number"
-          id="answerInput"
-          inputmode="numeric"
-          placeholder="پاسخ را بنویس"
-          required
-        />
-        <button class="btn" type="submit">ثبت پاسخ</button>
-      </form>
+      <div class="status" id="hud">بازیکن: - | امتیاز: 0 | سؤال 1 از 10</div>
+      <div class="question-box" id="questionText">4 × 1 = ?</div>
+      <div class="group-caption" id="groupCaption">۱ دستهٔ ۴تایی</div>
+      <div class="groups-area" id="groupsArea"></div>
+      <div class="options-grid" id="optionsGrid"></div>
       <div class="feedback" id="feedback"></div>
     </section>
 
-    <!-- صفحه پایان -->
     <section class="screen" id="endScreen">
-      <div class="summary">
-        <div id="endTitle">آفرین!</div>
-        <div class="score-big" id="finalScore">0</div>
-        <div class="meta" id="endDetails"></div>
-        <button class="btn" id="restartBtn" type="button">بازی دوباره</button>
-        <button class="pill" id="changeNameBtn" type="button" style="margin-top:10px;">تغییر نام</button>
+      <div class="result-box">
+        <h2 id="endTitle">آفرین!</h2>
+        <p class="status" id="endSummary"></p>
+        <div class="actions-row">
+          <button class="btn-primary" id="restartBtn" type="button">بازی دوباره</button>
+          <button class="pill" id="changeNameBtn" type="button">تغییر نام</button>
+        </div>
       </div>
     </section>
 
-    <footer>طراح: شاداب قاسمیان</footer>
+    <footer class="footer">طراح: شاداب قاسمیان</footer>
   </main>
 
   <script>
-    const TOTAL_QUESTIONS = 10;
-    const shapes = ["⭐", "🍓", "🎈", "🦋", "🍀", "🧁"];
+    const themes = ["🎈", "⭐", "🍎", "🌸", "🦋"];
+    const totalQuestions = 10;
 
     let audioCtx = null;
-    let soundOn = true;
-    let shapesOn = true;
-
-    let playerName = "";
+    let soundEnabled = true;
+    let themeIndex = 0;
+    let playerName = "بازیکن";
     let score = 0;
     let qIndex = 0;
-    let currentFactor = 4;
-    let lockInput = false;
+    let locked = false;
+    let questions = [];
 
     const startScreen = document.getElementById("startScreen");
     const gameScreen = document.getElementById("gameScreen");
     const endScreen = document.getElementById("endScreen");
     const playerInput = document.getElementById("playerInput");
-    const statusText = document.getElementById("statusText");
+    const hud = document.getElementById("hud");
     const questionText = document.getElementById("questionText");
-    const groupsBox = document.getElementById("groupsBox");
-    const answerForm = document.getElementById("answerForm");
-    const answerInput = document.getElementById("answerInput");
+    const groupCaption = document.getElementById("groupCaption");
+    const groupsArea = document.getElementById("groupsArea");
+    const optionsGrid = document.getElementById("optionsGrid");
     const feedback = document.getElementById("feedback");
     const soundBtn = document.getElementById("soundBtn");
-    const shapesBtn = document.getElementById("shapesBtn");
+    const themeBtn = document.getElementById("themeBtn");
 
-    function playTone(type) {
-      if (!soundOn) return;
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        if (type === "ok") {
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
-        } else if (type === "bad") {
-          osc.frequency.setValueAtTime(260, now);
-          osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
-        } else {
-          osc.frequency.setValueAtTime(659.25, now);
-          osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.25);
-        }
-
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-        osc.start(now);
-        osc.stop(now + 0.27);
-      } catch (_) {}
+    function ensureAudio() {
+      if (!soundEnabled) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
     }
 
-    function showScreen(target) {
+    function playTone(freq, duration, type = "sine", delay = 0, gainVal = 0.14) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const start = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(gainVal, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playCheer() {
+      playTone(523.25, 0.14, "triangle", 0, 0.16);
+      playTone(659.25, 0.14, "triangle", 0.1, 0.16);
+      playTone(783.99, 0.24, "triangle", 0.2, 0.18);
+      playTone(1046.5, 0.35, "sine", 0.32, 0.14);
+    }
+
+    function playWrong() {
+      playTone(260, 0.18, "sawtooth", 0, 0.11);
+      playTone(195, 0.26, "sawtooth", 0.14, 0.11);
+    }
+
+    function showScreen(el) {
       [startScreen, gameScreen, endScreen].forEach(s => s.classList.remove("active"));
-      target.classList.add("active");
+      el.classList.add("active");
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestions() {
+      const base = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      return shuffle(base).slice(0, totalQuestions).map(mult => ({
+        mult,
+        answer: mult * 4
+      }));
+    }
+
+    function buildChoices(correct) {
+      const pool = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40].filter(n => n !== correct);
+      const distractors = shuffle(pool).slice(0, 2);
+      return shuffle([correct, ...distractors]);
     }
 
     function renderGroups(count) {
-      groupsBox.classList.toggle("hidden", !shapesOn);
-      if (!shapesOn) return;
-      const icon = shapes[qIndex % shapes.length];
-      groupsBox.innerHTML = "";
-      for (let g = 0; g < count; g++) {
-        const div = document.createElement("div");
-        div.className = "group";
-        div.innerHTML = `<span>${icon}</span><span>${icon}</span><span>${icon}</span><span>${icon}</span>`;
-        groupsBox.appendChild(div);
+      const icon = themes[themeIndex];
+      groupCaption.textContent = `تعداد دسته‌ها: ${count} دستهٔ ۴تایی (${icon})`;
+      groupsArea.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const card = document.createElement("div");
+        card.className = "group-card";
+        for (let j = 0; j < 4; j++) {
+          const item = document.createElement("span");
+          item.textContent = icon;
+          card.appendChild(item);
+        }
+        groupsArea.appendChild(card);
       }
     }
 
-    function nextQuestion() {
-      lockInput = false;
+    function renderQuestion() {
+      locked = false;
       feedback.textContent = "";
       feedback.className = "feedback";
-      currentFactor = Math.floor(Math.random() * 10) + 1;
-      statusText.textContent = `بازیکن: ${playerName} | امتیاز: ${score} | سؤال ${qIndex + 1} از ${TOTAL_QUESTIONS}`;
-      questionText.textContent = `4 × ${currentFactor} = ?`;
-      renderGroups(currentFactor);
-      answerInput.value = "";
-      answerInput.focus();
+
+      const q = questions[qIndex];
+      hud.textContent = `بازیکن: ${playerName} | امتیاز: ${score} | سؤال ${qIndex + 1} از ${totalQuestions}`;
+      questionText.textContent = `4 × ${q.mult} = ?`;
+      renderGroups(q.mult);
+
+      const choices = buildChoices(q.answer);
+      optionsGrid.innerHTML = "";
+
+      choices.forEach(val => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = String(val);
+        btn.addEventListener("click", () => handleAnswer(val, q.answer, btn));
+        optionsGrid.appendChild(btn);
+      });
     }
 
-    function startGame() {
-      const cleanName = playerInput.value.trim();
-      if (!cleanName) {
-        playerInput.focus();
-        playerInput.style.borderColor = "#dc2626";
-        return;
+    function handleAnswer(selected, correct, btn) {
+      if (locked) return;
+      locked = true;
+      ensureAudio();
+
+      const allBtns = [...optionsGrid.querySelectorAll("button")];
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (Number(b.textContent) === correct) b.classList.add("correct");
+      });
+
+      if (selected === correct) {
+        score += 10;
+        btn.classList.add("correct");
+        feedback.textContent = `آفرین ${playerName}! عالی جواب دادی 🎉`;
+        feedback.className = "feedback ok";
+        playCheer();
+      } else {
+        btn.classList.add("wrong");
+        feedback.textContent = `ایراد نداره! جواب درست ${correct} بود.`;
+        feedback.className = "feedback bad";
+        playWrong();
       }
-      playerName = cleanName;
+
+      setTimeout(() => {
+        qIndex += 1;
+        if (qIndex < totalQuestions) {
+          renderQuestion();
+        } else {
+          showScreen(endScreen);
+          document.getElementById("endTitle").textContent = `پایان بازی، ${playerName}!`;
+          document.getElementById("endSummary").textContent = `امتیاز نهایی تو: ${score} از ${totalQuestions * 10}`;
+          playCheer();
+        }
+      }, 1150);
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      ensureAudio();
+      const val = playerInput.value.trim();
+      playerName = val || "بازیکن";
       score = 0;
       qIndex = 0;
+      questions = buildQuestions();
       showScreen(gameScreen);
-      nextQuestion();
-    }
-
-    document.getElementById("startBtn").addEventListener("click", startGame);
-    playerInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        startGame();
-      }
-    });
-
-    answerForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (lockInput) return;
-      lockInput = true;
-
-      const userVal = Number(answerInput.value);
-      const correctVal = 4 * currentFactor;
-
-      if (userVal === correctVal) {
-        score += 10;
-        feedback.textContent = "آفرین! درست بود (+۱۰)";
-        feedback.className = "feedback ok";
-        playTone("ok");
-      } else {
-        feedback.textContent = `پاسخ درست ${correctVal} بود.`;
-        feedback.className = "feedback bad";
-        playTone("bad");
-      }
-
-      qIndex += 1;
-      setTimeout(() => {
-        if (qIndex < TOTAL_QUESTIONS) {
-          nextQuestion();
-        } else {
-          playTone("win");
-          document.getElementById("endTitle").textContent = `پایان بازی برای ${playerName}`;
-          document.getElementById("finalScore").textContent = `${score} امتیاز`;
-          document.getElementById("endDetails").textContent = `تعداد پاسخ‌های درست: ${score / 10} از ${TOTAL_QUESTIONS}`;
-          showScreen(endScreen);
-        }
-      }, 950);
+      renderQuestion();
     });
 
     document.getElementById("restartBtn").addEventListener("click", () => {
+      ensureAudio();
       score = 0;
       qIndex = 0;
+      questions = buildQuestions();
       showScreen(gameScreen);
-      nextQuestion();
+      renderQuestion();
     });
 
     document.getElementById("changeNameBtn").addEventListener("click", () => {
@@ -418,15 +466,17 @@
       playerInput.focus();
     });
 
-    soundBtn.addEventListener("click", () => {
-      soundOn = !soundOn;
-      soundBtn.textContent = soundOn ? "🔊 صدا روشن" : "🔇 بی‌صدا";
+    themeBtn.addEventListener("click", () => {
+      themeIndex = (themeIndex + 1) % themes.length;
+      if (gameScreen.classList.contains("active") && questions[qIndex]) {
+        renderGroups(questions[qIndex].mult);
+      }
     });
 
-    shapesBtn.addEventListener("click", () => {
-      shapesOn = !shapesOn;
-      shapesBtn.textContent = shapesOn ? "🧩 دسته‌های شکل" : "🙈 مخفی کردن شکل";
-      renderGroups(currentFactor);
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? "🔊 صدا روشن" : "🔇 صدا خاموش";
+      if (soundEnabled) playCheer();
     });
   </script>
 </body>
