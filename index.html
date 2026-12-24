@@ -6,7 +6,7 @@
   <title>بازی جدول ضرب ۴</title>
   <style>
     :root {
-      --card: rgba(255, 255, 255, 0.95);
+      --card: rgba(255, 255, 255, 0.96);
       --ink: #0f172a;
       --muted: #64748b;
       --accent: #2563eb;
@@ -29,6 +29,15 @@
       justify-content: center;
       padding: 16px;
       overflow-x: hidden;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
     }
 
     .bg-shapes {
@@ -87,10 +96,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-
-    .pill:hover { transform: translateY(-1px); border-color: var(--accent); }
 
     h1 {
       margin: 4px 0 6px;
@@ -150,12 +156,13 @@
 
     .group-caption {
       text-align: center;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 700;
+      line-height: 1.9;
       color: #334155;
       background: #f1f5f9;
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       margin-bottom: 10px;
     }
 
@@ -181,7 +188,6 @@
       gap: 4px;
       min-width: 68px;
       justify-items: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     .options-grid {
@@ -189,6 +195,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 12px;
+      direction: ltr;
     }
 
     .option-btn {
@@ -270,6 +277,8 @@
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
+
   <div class="bg-shapes" aria-hidden="true">
     <span>🎈</span><span>⭐</span><span>🎈</span><span>✨</span>
   </div>
@@ -289,9 +298,9 @@
     </section>
 
     <section class="screen" id="gameScreen">
-      <div class="status" id="hud">بازیکن: - | امتیاز: 0 | سؤال 1 از 10</div>
-      <div class="question-box" id="questionText"><bdi>4</bdi> × <bdi>1</bdi></div>
-      <div class="group-caption" id="groupCaption">تعداد دسته‌ها: 1 دستهٔ 4تایی (🎈)</div>
+      <div class="status" id="hud">بازیکن: - | امتیاز: ۰ | سؤال ۱ از ۱۰</div>
+      <div class="question-box" id="questionText"><bdi>۴</bdi> × <bdi>۱</bdi></div>
+      <div class="group-caption" id="groupCaption">تعداد دسته‌ها: ۱ دستهٔ ۴تایی 🎈</div>
       <div class="groups-area" id="groupsArea"></div>
       <div class="options-grid" id="optionsGrid"></div>
       <div class="feedback" id="feedback"></div>
@@ -314,6 +323,7 @@
   <script>
     const themes = ["🎈", "⭐", "🍎", "🌸", "🦋"];
     const totalQuestions = 10;
+    const faNum = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 
     let audioCtx = null;
     let noiseBuffer = null;
@@ -338,6 +348,65 @@
     const soundBtn = document.getElementById("soundBtn");
     const themeBtn = document.getElementById("themeBtn");
 
+    /* --- افکت ریزش جشن (Confetti) --- */
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx2d = canvas.getContext("2d");
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 75) {
+      const colors = ["#2563eb", "#ec4899", "#f59e0b", "#16a34a", "#8b5cf6", "#ef4444"];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 10,
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: 2.8 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        });
+      }
+      if (!animId) tickConfetti();
+    }
+
+    function tickConfetti() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        if (p.y > canvas.height * 0.78) p.alpha -= 0.03;
+
+        ctx2d.save();
+        ctx2d.globalAlpha = Math.max(0, p.alpha);
+        ctx2d.translate(p.x, p.y);
+        ctx2d.rotate(p.rot);
+        ctx2d.fillStyle = p.color;
+        ctx2d.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx2d.restore();
+      });
+
+      particles = particles.filter(p => p.y < canvas.height + 30 && p.alpha > 0.02);
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(tickConfetti);
+      } else {
+        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        animId = null;
+      }
+    }
+
+    /* --- صدا --- */
     function ensureAudio() {
       if (!soundEnabled) return null;
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -349,9 +418,7 @@
         const length = Math.floor(audioCtx.sampleRate * 0.35);
         noiseBuffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < length; i++) {
-          data[i] = Math.random() * 2 - 1;
-        }
+        for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
       }
       return audioCtx;
     }
@@ -360,24 +427,19 @@
       const ctx = ensureAudio();
       if (!ctx || !noiseBuffer) return;
       const start = ctx.currentTime + delay;
-
       const src = ctx.createBufferSource();
       src.buffer = noiseBuffer;
-
       const filter = ctx.createBiquadFilter();
       filter.type = "bandpass";
       filter.frequency.setValueAtTime(1650, start);
       filter.Q.setValueAtTime(1.1, start);
-
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.001, start);
       gain.gain.linearRampToValueAtTime(volume, start + 0.008);
       gain.gain.exponentialRampToValueAtTime(0.001, start + 0.11);
-
       src.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
-
       src.start(start);
       src.stop(start + 0.12);
     }
@@ -416,6 +478,7 @@
       playTone(155, 0.28, "triangle", 0.3, 0.16);
     }
 
+    /* --- منطق بازی --- */
     function showScreen(el) {
       [startScreen, gameScreen, endScreen].forEach(s => s.classList.remove("active"));
       el.classList.add("active");
@@ -432,21 +495,18 @@
 
     function buildQuestions() {
       const base = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      return shuffle(base).slice(0, totalQuestions).map(mult => ({
-        mult,
-        answer: mult * 4
-      }));
+      return shuffle(base).slice(0, totalQuestions).map(mult => ({ mult, answer: mult * 4 }));
     }
 
     function buildChoices(correct) {
       const pool = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40].filter(n => n !== correct);
       const distractors = shuffle(pool).slice(0, 2);
-      return shuffle([correct, ...distractors]);
+      return shuffle([correct, ...distractors]).sort((a, b) => a - b);
     }
 
     function renderGroups(count) {
       const icon = themes[themeIndex];
-      groupCaption.innerHTML = `تعداد دسته‌ها: <bdi>${count}</bdi> دستهٔ <bdi>4</bdi>تایی (${icon})`;
+      groupCaption.innerHTML = `تعداد دسته‌ها: <bdi>${faNum(count)}</bdi> دستهٔ <bdi>${faNum(4)}</bdi>تایی &nbsp;${icon}`;
       groupsArea.innerHTML = "";
       for (let i = 0; i < count; i++) {
         const card = document.createElement("div");
@@ -466,8 +526,8 @@
       feedback.className = "feedback";
 
       const q = questions[qIndex];
-      hud.innerHTML = `بازیکن: ${playerName} | امتیاز: <bdi>${score}</bdi> | سؤال <bdi>${qIndex + 1}</bdi> از <bdi>${totalQuestions}</bdi>`;
-      questionText.innerHTML = `<bdi>4</bdi> × <bdi>${q.mult}</bdi>`;
+      hud.innerHTML = `بازیکن: ${playerName} | امتیاز: <bdi>${faNum(score)}</bdi> | سؤال <bdi>${faNum(qIndex + 1)}</bdi> از <bdi>${faNum(totalQuestions)}</bdi>`;
+      questionText.innerHTML = `<bdi>${faNum(4)}</bdi> × <bdi>${faNum(q.mult)}</bdi>`;
       renderGroups(q.mult);
 
       const choices = buildChoices(q.answer);
@@ -477,7 +537,8 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-btn";
-        btn.innerHTML = `<bdi>${val}</bdi>`;
+        btn.dataset.value = String(val);
+        btn.innerHTML = `<bdi>${faNum(val)}</bdi>`;
         btn.addEventListener("click", () => handleAnswer(val, q.answer, btn));
         optionsGrid.appendChild(btn);
       });
@@ -489,20 +550,18 @@
       ensureAudio();
 
       const allBtns = [...optionsGrid.querySelectorAll("button")];
-      allBtns.forEach(b => {
-        b.disabled = true;
-        if (Number(b.textContent) === correct) b.classList.add("correct");
-      });
+      allBtns.forEach(b => { b.disabled = true; });
 
       if (selected === correct) {
         score += 10;
         btn.classList.add("correct");
         feedback.textContent = `آفرین ${playerName}! عالی جواب دادی 👏`;
         feedback.className = "feedback ok";
+        launchConfetti(80);
         playCheer();
       } else {
         btn.classList.add("wrong");
-        feedback.innerHTML = `ایراد نداره! جواب درست <bdi>${correct}</bdi> بود.`;
+        feedback.textContent = "دوباره تلاش کن";
         feedback.className = "feedback bad";
         playWrong();
       }
@@ -514,16 +573,16 @@
         } else {
           showScreen(endScreen);
           document.getElementById("endTitle").textContent = `پایان بازی، ${playerName}!`;
-          document.getElementById("endSummary").innerHTML = `امتیاز نهایی تو: <bdi>${score}</bdi> از <bdi>${totalQuestions * 10}</bdi>`;
+          document.getElementById("endSummary").innerHTML = `امتیاز نهایی تو: <bdi>${faNum(score)}</bdi> از <bdi>${faNum(totalQuestions * 10)}</bdi>`;
+          launchConfetti(140);
           playCheer();
         }
-      }, 1250);
+      }, 1350);
     }
 
     document.getElementById("startBtn").addEventListener("click", () => {
       ensureAudio();
-      const val = playerInput.value.trim();
-      playerName = val || "بازیکن";
+      playerName = playerInput.value.trim() || "بازیکن";
       score = 0;
       qIndex = 0;
       questions = buildQuestions();
