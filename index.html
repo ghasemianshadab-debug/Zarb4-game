@@ -299,7 +299,7 @@
 
     <section class="screen" id="gameScreen">
       <div class="status" id="hud">بازیکن: - | امتیاز: ۰ | سؤال ۱ از ۱۰</div>
-      <div class="question-box" id="questionText"><bdi>۴</bdi> × <bdi>۱</bdi></div>
+      <div class="question-box" id="questionText"><bdi>۱</bdi> × <bdi>۴</bdi> =</div>
       <div class="group-caption" id="groupCaption">تعداد دسته‌ها: ۱ دستهٔ ۴تایی 🎈</div>
       <div class="groups-area" id="groupsArea"></div>
       <div class="options-grid" id="optionsGrid"></div>
@@ -527,7 +527,7 @@
 
       const q = questions[qIndex];
       hud.innerHTML = `بازیکن: ${playerName} | امتیاز: <bdi>${faNum(score)}</bdi> | سؤال <bdi>${faNum(qIndex + 1)}</bdi> از <bdi>${faNum(totalQuestions)}</bdi>`;
-      questionText.innerHTML = `<bdi>${faNum(4)}</bdi> × <bdi>${faNum(q.mult)}</bdi>`;
+      questionText.innerHTML = `<bdi>${faNum(q.mult)}</bdi> × <bdi>${faNum(4)}</bdi> =`;
       renderGroups(q.mult);
 
       const choices = buildChoices(q.answer);
