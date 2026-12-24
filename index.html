@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بازی جدول ضرب ۴</title>
+  <title>بازی جدول ضرب ۶</title>
   <style>
     :root {
-      --card: rgba(255, 255, 255, 0.96);
+      --card: rgba(255, 255, 255, 0.94);
       --ink: #0f172a;
-      --muted: #64748b;
-      --accent: #2563eb;
-      --accent-2: #ec4899;
+      --muted: #475569;
+      --accent: #0ea5e9;
+      --accent-2: #a855f7;
       --ok: #16a34a;
       --bad: #dc2626;
       --border: #e2e8f0;
@@ -23,12 +23,20 @@
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Vazirmatn", sans-serif;
       color: var(--ink);
-      background: linear-gradient(135deg, #dbeafe 0%, #fce7f3 50%, #fef9c3 100%);
+      background: linear-gradient(135deg, #67e8f9 0%, #a5b4fc 30%, #f9a8d4 65%, #fde047 100%);
+      background-size: 250% 250%;
+      animation: glowBg 12s ease infinite;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       overflow-x: hidden;
+    }
+
+    @keyframes glowBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     #confettiCanvas {
@@ -50,31 +58,32 @@
 
     .bg-shapes span {
       position: absolute;
-      font-size: 28px;
-      opacity: 0.22;
-      animation: floatSlow 9s ease-in-out infinite;
+      font-size: 32px;
+      opacity: 0.35;
+      animation: floatSlow 8s ease-in-out infinite;
     }
 
     .bg-shapes span:nth-child(1) { top: 8%; left: 10%; animation-delay: 0s; }
-    .bg-shapes span:nth-child(2) { top: 20%; right: 12%; animation-delay: 1.5s; }
-    .bg-shapes span:nth-child(3) { bottom: 18%; left: 14%; animation-delay: 3s; }
-    .bg-shapes span:nth-child(4) { bottom: 12%; right: 10%; animation-delay: 4.5s; }
+    .bg-shapes span:nth-child(2) { top: 18%; right: 12%; animation-delay: 1.5s; }
+    .bg-shapes span:nth-child(3) { bottom: 16%; left: 14%; animation-delay: 3s; }
+    .bg-shapes span:nth-child(4) { bottom: 10%; right: 10%; animation-delay: 4.5s; }
 
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-14px) rotate(8deg); }
+      50% { transform: translateY(-16px) rotate(10deg); }
     }
 
     .app {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 540px;
+      max-width: 550px;
       background: var(--card);
-      backdrop-filter: blur(12px);
-      border-radius: 26px;
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
       padding: 22px 20px;
-      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), 0 0 35px rgba(255, 255, 255, 0.65);
+      border: 2px solid rgba(255, 255, 255, 0.85);
     }
 
     .top-bar {
@@ -85,7 +94,7 @@
     }
 
     .pill {
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: #fff;
       color: var(--ink);
       border-radius: 999px;
@@ -96,13 +105,38 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
+
+    .pill:hover { transform: translateY(-1px); border-color: var(--accent); }
 
     h1 {
       margin: 4px 0 6px;
       text-align: center;
-      font-size: 1.7rem;
-      color: #1d4ed8;
+      font-size: 1.8rem;
+      background: linear-gradient(90deg, #0284c7, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin: 6px 0 4px;
+    }
+
+    .salawat {
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #7e22ce;
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin: 10px 0 16px;
     }
 
     .status {
@@ -110,7 +144,7 @@
       color: var(--muted);
       font-size: 0.95rem;
       margin-bottom: 14px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .screen { display: none; }
@@ -134,17 +168,20 @@
       border: 0;
       border-radius: 14px;
       padding: 13px 16px;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: #fff;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.3);
+      transition: transform 0.14s ease;
     }
+
+    .btn-primary:hover { transform: translateY(-1px); }
 
     .question-box {
       text-align: center;
-      font-size: 2.35rem;
+      font-size: 2.4rem;
       font-weight: 900;
       margin: 8px 0 12px;
       direction: ltr;
@@ -156,38 +193,40 @@
 
     .group-caption {
       text-align: center;
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 800;
       line-height: 1.9;
-      color: #334155;
-      background: #f1f5f9;
+      color: #1e293b;
+      background: linear-gradient(90deg, #e0f2fe, #f3e8ff);
       border-radius: 12px;
       padding: 8px 14px;
       margin-bottom: 10px;
     }
 
     .groups-area {
-      border: 2px dashed #cbd5e1;
+      border: 2px dashed #7dd3fc;
       border-radius: 18px;
       padding: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      background: #f8fafc;
+      background: rgba(248, 250, 252, 0.9);
       margin-bottom: 16px;
     }
 
     .group-card {
       background: #fff;
-      border: 1px solid var(--border);
+      border: 1.5px solid #e0e7ff;
       border-radius: 14px;
       padding: 8px 10px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
-      min-width: 68px;
+      min-width: 82px;
       justify-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
 
     .options-grid {
@@ -204,7 +243,7 @@
       color: var(--ink);
       border-radius: 16px;
       padding: 16px 8px;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 900;
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
@@ -245,10 +284,10 @@
     }
 
     .feedback {
-      min-height: 32px;
+      min-height: 34px;
       text-align: center;
       font-weight: 800;
-      font-size: 1.04rem;
+      font-size: 1.06rem;
       margin-top: 6px;
     }
 
@@ -271,8 +310,9 @@
     .footer {
       margin-top: 18px;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--muted);
+      line-height: 1.7;
     }
   </style>
 </head>
@@ -280,18 +320,20 @@
   <canvas id="confettiCanvas"></canvas>
 
   <div class="bg-shapes" aria-hidden="true">
-    <span>🎈</span><span>⭐</span><span>🎈</span><span>✨</span>
+    <span>🦜</span><span>🕊️</span><span>🦉</span><span>✨</span>
   </div>
 
   <main class="app">
     <div class="top-bar">
-      <button class="pill" id="themeBtn" type="button">🧩 دسته‌های شکل</button>
+      <button class="pill" id="themeBtn" type="button">🐦 تغییر پرنده</button>
       <button class="pill" id="soundBtn" type="button">🔊 صدا روشن</button>
     </div>
 
-    <h1>بازی جدول ضرب ۴</h1>
+    <h1>بازی جدول ضرب ۶</h1>
 
     <section class="screen active" id="startScreen">
+      <p class="subtitle">آموزش همراه با بازی</p>
+      <p class="salawat">هدیه به امام زمان صلوات</p>
       <p class="status">نام بازیکن را وارد کن تا بازی سه‌گزینه‌ای شروع شود.</p>
       <input class="field" id="playerInput" type="text" maxlength="20" placeholder="مثلاً: درنا" />
       <button class="btn-primary" id="startBtn" type="button">شروع بازی</button>
@@ -299,8 +341,8 @@
 
     <section class="screen" id="gameScreen">
       <div class="status" id="hud">بازیکن: - | امتیاز: ۰ | سؤال ۱ از ۱۰</div>
-      <div class="question-box" id="questionText"><bdi>۱</bdi> × <bdi>۴</bdi> =</div>
-      <div class="group-caption" id="groupCaption">تعداد دسته‌ها: ۱ دستهٔ ۴تایی 🎈</div>
+      <div class="question-box" id="questionText"><bdi>۱</bdi> × <bdi>۶</bdi> =</div>
+      <div class="group-caption" id="groupCaption">تعداد دسته‌ها: ۱ دستهٔ ۶تایی 🐦</div>
       <div class="groups-area" id="groupsArea"></div>
       <div class="options-grid" id="optionsGrid"></div>
       <div class="feedback" id="feedback"></div>
@@ -310,6 +352,7 @@
       <div class="result-box">
         <h2 id="endTitle">آفرین!</h2>
         <p class="status" id="endSummary"></p>
+        <p class="salawat">هدیه به امام زمان صلوات</p>
         <div class="actions-row">
           <button class="btn-primary" id="restartBtn" type="button">بازی دوباره</button>
           <button class="pill" id="changeNameBtn" type="button">تغییر نام</button>
@@ -317,11 +360,14 @@
       </div>
     </section>
 
-    <footer class="footer">طراح: شاداب قاسمیان</footer>
+    <footer class="footer">
+      آموزش همراه با بازی • هدیه به امام زمان صلوات<br />
+      طراح: شاداب قاسمیان
+    </footer>
   </main>
 
   <script>
-    const themes = ["🎈", "⭐", "🍎", "🌸", "🦋"];
+    const birdThemes = ["🐦", "🦜", "🕊️", "🦉", "🦆", "🦢", "🦩", "🦚", "🐥"];
     const totalQuestions = 10;
     const faNum = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 
@@ -333,6 +379,7 @@
     let score = 0;
     let qIndex = 0;
     let locked = false;
+    let hadMistake = false;
     let questions = [];
 
     const startScreen = document.getElementById("startScreen");
@@ -361,8 +408,8 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    function launchConfetti(count = 75) {
-      const colors = ["#2563eb", "#ec4899", "#f59e0b", "#16a34a", "#8b5cf6", "#ef4444"];
+    function launchConfetti(count = 85) {
+      const colors = ["#0ea5e9", "#ec4899", "#f59e0b", "#16a34a", "#a855f7", "#ef4444", "#fde047"];
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * canvas.width,
@@ -495,25 +542,25 @@
 
     function buildQuestions() {
       const base = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      return shuffle(base).slice(0, totalQuestions).map(mult => ({ mult, answer: mult * 4 }));
+      return shuffle(base).slice(0, totalQuestions).map(mult => ({ mult, answer: mult * 6 }));
     }
 
     function buildChoices(correct) {
-      const pool = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40].filter(n => n !== correct);
+      const pool = [6, 12, 18, 24, 30, 36, 42, 48, 54, 60].filter(n => n !== correct);
       const distractors = shuffle(pool).slice(0, 2);
       return shuffle([correct, ...distractors]).sort((a, b) => a - b);
     }
 
     function renderGroups(count) {
-      const icon = themes[themeIndex];
-      groupCaption.innerHTML = `تعداد دسته‌ها: <bdi>${faNum(count)}</bdi> دستهٔ <bdi>${faNum(4)}</bdi>تایی &nbsp;${icon}`;
+      const bird = birdThemes[themeIndex];
+      groupCaption.innerHTML = `تعداد دسته‌ها: <bdi>${faNum(count)}</bdi> دستهٔ <bdi>${faNum(6)}</bdi>تایی &nbsp;${bird}`;
       groupsArea.innerHTML = "";
       for (let i = 0; i < count; i++) {
         const card = document.createElement("div");
         card.className = "group-card";
-        for (let j = 0; j < 4; j++) {
+        for (let j = 0; j < 6; j++) {
           const item = document.createElement("span");
-          item.textContent = icon;
+          item.textContent = bird;
           card.appendChild(item);
         }
         groupsArea.appendChild(card);
@@ -522,12 +569,13 @@
 
     function renderQuestion() {
       locked = false;
+      hadMistake = false;
       feedback.textContent = "";
       feedback.className = "feedback";
 
       const q = questions[qIndex];
       hud.innerHTML = `بازیکن: ${playerName} | امتیاز: <bdi>${faNum(score)}</bdi> | سؤال <bdi>${faNum(qIndex + 1)}</bdi> از <bdi>${faNum(totalQuestions)}</bdi>`;
-      questionText.innerHTML = `<bdi>${faNum(q.mult)}</bdi> × <bdi>${faNum(4)}</bdi> =`;
+      questionText.innerHTML = `<bdi>${faNum(q.mult)}</bdi> × <bdi>${faNum(6)}</bdi> =`;
       renderGroups(q.mult);
 
       const choices = buildChoices(q.answer);
@@ -546,38 +594,42 @@
 
     function handleAnswer(selected, correct, btn) {
       if (locked) return;
-      locked = true;
       ensureAudio();
 
-      const allBtns = [...optionsGrid.querySelectorAll("button")];
-      allBtns.forEach(b => { b.disabled = true; });
-
       if (selected === correct) {
-        score += 10;
+        locked = true;
+        if (!hadMistake) score += 10;
+        const allBtns = [...optionsGrid.querySelectorAll("button")];
+        allBtns.forEach(b => { b.disabled = true; });
         btn.classList.add("correct");
         feedback.textContent = `آفرین ${playerName}! عالی جواب دادی 👏`;
         feedback.className = "feedback ok";
-        launchConfetti(80);
+        launchConfetti(85);
         playCheer();
+
+        setTimeout(() => {
+          qIndex += 1;
+          if (qIndex < totalQuestions) {
+            themeIndex = (themeIndex + 1) % birdThemes.length;
+            renderQuestion();
+          } else {
+            showScreen(endScreen);
+            document.getElementById("endTitle").textContent = `پایان بازی، ${playerName}!`;
+            document.getElementById("endSummary").innerHTML = `امتیاز نهایی تو: <bdi>${faNum(score)}</bdi> از <bdi>${faNum(totalQuestions * 10)}</bdi>`;
+            launchConfetti(150);
+            playCheer();
+          }
+        }, 1350);
       } else {
+        hadMistake = true;
+        btn.classList.remove("wrong");
+        void btn.offsetWidth; // بازنشانی انیمیشن لرزش
         btn.classList.add("wrong");
+        btn.disabled = true;
         feedback.textContent = "دوباره تلاش کن";
         feedback.className = "feedback bad";
         playWrong();
       }
-
-      setTimeout(() => {
-        qIndex += 1;
-        if (qIndex < totalQuestions) {
-          renderQuestion();
-        } else {
-          showScreen(endScreen);
-          document.getElementById("endTitle").textContent = `پایان بازی، ${playerName}!`;
-          document.getElementById("endSummary").innerHTML = `امتیاز نهایی تو: <bdi>${faNum(score)}</bdi> از <bdi>${faNum(totalQuestions * 10)}</bdi>`;
-          launchConfetti(140);
-          playCheer();
-        }
-      }, 1350);
     }
 
     document.getElementById("startBtn").addEventListener("click", () => {
@@ -585,6 +637,7 @@
       playerName = playerInput.value.trim() || "بازیکن";
       score = 0;
       qIndex = 0;
+      themeIndex = 0;
       questions = buildQuestions();
       showScreen(gameScreen);
       renderQuestion();
@@ -594,6 +647,7 @@
       ensureAudio();
       score = 0;
       qIndex = 0;
+      themeIndex = 0;
       questions = buildQuestions();
       showScreen(gameScreen);
       renderQuestion();
@@ -605,7 +659,7 @@
     });
 
     themeBtn.addEventListener("click", () => {
-      themeIndex = (themeIndex + 1) % themes.length;
+      themeIndex = (themeIndex + 1) % birdThemes.length;
       if (gameScreen.classList.contains("active") && questions[qIndex]) {
         renderGroups(questions[qIndex].mult);
       }
