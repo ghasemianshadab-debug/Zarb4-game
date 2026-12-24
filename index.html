@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بازی جدول ضرب ۶</title>
+  <title>بازی جدول ضرب ۴</title>
   <style>
     :root {
-      --card: rgba(255, 255, 255, 0.94);
+      --card: rgba(255, 255, 255, 0.96);
       --ink: #0f172a;
       --muted: #475569;
       --accent: #0ea5e9;
@@ -23,20 +23,12 @@
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Vazirmatn", sans-serif;
       color: var(--ink);
-      background: linear-gradient(135deg, #67e8f9 0%, #a5b4fc 30%, #f9a8d4 65%, #fde047 100%);
-      background-size: 250% 250%;
-      animation: glowBg 12s ease infinite;
+      background: linear-gradient(135deg, #67e8f9 0%, #a5b4fc 40%, #f9a8d4 75%, #fde047 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       overflow-x: hidden;
-    }
-
-    @keyframes glowBg {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
     }
 
     #confettiCanvas {
@@ -48,115 +40,65 @@
       z-index: 50;
     }
 
-    .bg-shapes {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .bg-shapes span {
-      position: absolute;
-      font-size: 32px;
-      opacity: 0.35;
-      animation: floatSlow 8s ease-in-out infinite;
-    }
-
-    .bg-shapes span:nth-child(1) { top: 8%; left: 10%; animation-delay: 0s; }
-    .bg-shapes span:nth-child(2) { top: 18%; right: 12%; animation-delay: 1.5s; }
-    .bg-shapes span:nth-child(3) { bottom: 16%; left: 14%; animation-delay: 3s; }
-    .bg-shapes span:nth-child(4) { bottom: 10%; right: 10%; animation-delay: 4.5s; }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-16px) rotate(10deg); }
-    }
-
     .app {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 550px;
+      max-width: 580px;
       background: var(--card);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
       border-radius: 28px;
-      padding: 22px 20px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), 0 0 35px rgba(255, 255, 255, 0.65);
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      padding: 24px 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.92);
     }
 
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .pill {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.92rem;
+    .top-badge {
+      text-align: center;
+      font-size: 0.9rem;
       font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      color: #0369a1;
+      margin-bottom: 6px;
     }
-
-    .pill:hover { transform: translateY(-1px); border-color: var(--accent); }
 
     h1 {
-      margin: 4px 0 6px;
+      margin: 4px 0 10px;
       text-align: center;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       background: linear-gradient(90deg, #0284c7, #9333ea);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      text-align: center;
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #0369a1;
-      margin: 6px 0 4px;
-    }
-
-    .salawat {
+    .dedication {
       text-align: center;
       font-size: 0.98rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #7e22ce;
       background: #faf5ff;
-      border: 1.5px solid #e9d5ff;
+      border: 1px solid #e9d5ff;
       border-radius: 14px;
-      padding: 8px 12px;
-      margin: 10px 0 16px;
-    }
-
-    .status {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 14px;
-      font-weight: 700;
+      padding: 10px 12px;
+      margin-bottom: 16px;
     }
 
     .screen { display: none; }
     .screen.active { display: block; }
 
+    .label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+
     .field {
       width: 100%;
-      padding: 13px 14px;
+      padding: 14px;
       border: 2px solid var(--border);
       border-radius: 14px;
       font-size: 1rem;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       outline: none;
       background: #fff;
     }
@@ -167,73 +109,93 @@
       width: 100%;
       border: 0;
       border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 1.08rem;
+      padding: 14px;
+      font-size: 1.12rem;
       font-weight: 800;
       color: #fff;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.3);
-      transition: transform 0.14s ease;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
     }
 
-    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
 
     .question-box {
       text-align: center;
-      font-size: 2.4rem;
+      font-size: 2.5rem;
       font-weight: 900;
-      margin: 8px 0 12px;
+      margin: 8px 0 8px;
       direction: ltr;
       unicode-bidi: isolate;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 3px;
       color: #0f172a;
     }
 
-    .group-caption {
+    .group-hint {
       text-align: center;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      line-height: 1.9;
-      color: #1e293b;
-      background: linear-gradient(90deg, #e0f2fe, #f3e8ff);
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
       border-radius: 12px;
-      padding: 8px 14px;
-      margin-bottom: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
     }
 
-    .groups-area {
-      border: 2px dashed #7dd3fc;
-      border-radius: 18px;
+    .flower-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(248, 250, 252, 0.9);
       margin-bottom: 16px;
     }
 
-    .group-card {
-      background: #fff;
-      border: 1.5px solid #e0e7ff;
-      border-radius: 14px;
-      padding: 8px 10px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .flower-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .flower-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 4px;
-      min-width: 82px;
-      justify-items: center;
-      font-size: 1.2rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      font-size: 1.35rem;
+      line-height: 1.3;
     }
 
     .options-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 12px;
+      margin: 14px 0;
       direction: ltr;
     }
 
@@ -242,14 +204,13 @@
       background: #fff;
       color: var(--ink);
       border-radius: 16px;
-      padding: 16px 8px;
-      font-size: 1.55rem;
+      padding: 18px 8px;
+      font-size: 1.5rem;
       font-weight: 900;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
       direction: ltr;
       unicode-bidi: isolate;
-      font-variant-numeric: tabular-nums;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
     .option-btn:hover:not(:disabled) {
@@ -257,27 +218,20 @@
       border-color: var(--accent);
     }
 
-    .option-btn.correct {
+    .option-btn.ok {
       background: #dcfce7;
       border-color: var(--ok);
       color: #14532d;
-      animation: popOk 0.35s ease;
     }
 
-    .option-btn.wrong {
+    .option-btn.bad {
       background: #fee2e2;
       border-color: var(--bad);
       color: #7f1d1d;
-      animation: shakeBad 0.35s ease;
+      animation: shake 0.35s ease;
     }
 
-    @keyframes popOk {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-      100% { transform: scale(1); }
-    }
-
-    @keyframes shakeBad {
+    @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
       75% { transform: translateX(6px); }
@@ -287,117 +241,112 @@
       min-height: 34px;
       text-align: center;
       font-weight: 800;
-      font-size: 1.06rem;
-      margin-top: 6px;
+      font-size: 1.08rem;
+      margin-top: 8px;
     }
 
     .feedback.ok { color: var(--ok); }
     .feedback.bad { color: var(--bad); }
 
-    .result-box {
+    .end-box {
       text-align: center;
-      padding: 14px 6px;
+      padding: 10px 0 6px;
     }
 
-    .actions-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
+    .end-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 8px;
     }
 
-    .actions-row button { flex: 1; }
+    .end-score {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
 
     .footer {
-      margin-top: 18px;
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       text-align: center;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 700;
       color: var(--muted);
-      line-height: 1.7;
     }
   </style>
 </head>
 <body>
   <canvas id="confettiCanvas"></canvas>
 
-  <div class="bg-shapes" aria-hidden="true">
-    <span>🦜</span><span>🕊️</span><span>🦉</span><span>✨</span>
-  </div>
-
   <main class="app">
-    <div class="top-bar">
-      <button class="pill" id="themeBtn" type="button">🐦 تغییر پرنده</button>
-      <button class="pill" id="soundBtn" type="button">🔊 صدا روشن</button>
-    </div>
-
-    <h1>بازی جدول ضرب ۶</h1>
+    <div class="top-badge">آموزش همراه با بازی</div>
+    <h1 id="gameTitle">بازی جدول ضرب ۴</h1>
+    <div class="dedication">هدیه به امام زمان (عج) صلوات</div>
 
     <section class="screen active" id="startScreen">
-      <p class="subtitle">آموزش همراه با بازی</p>
-      <p class="salawat">هدیه به امام زمان صلوات</p>
-      <p class="status">نام بازیکن را وارد کن تا بازی سه‌گزینه‌ای شروع شود.</p>
-      <input class="field" id="playerInput" type="text" maxlength="20" placeholder="مثلاً: درنا" />
+      <label class="label" for="nameInput">نام دانش‌آموز</label>
+      <input class="field" id="nameInput" type="text" placeholder="نام خود را بنویسید..." />
       <button class="btn-primary" id="startBtn" type="button">شروع بازی</button>
     </section>
 
     <section class="screen" id="gameScreen">
-      <div class="status" id="hud">بازیکن: - | امتیاز: ۰ | سؤال ۱ از ۱۰</div>
-      <div class="question-box" id="questionText"><bdi>۱</bdi> × <bdi>۶</bdi> =</div>
-      <div class="group-caption" id="groupCaption">تعداد دسته‌ها: ۱ دستهٔ ۶تایی 🐦</div>
-      <div class="groups-area" id="groupsArea"></div>
+      <div class="status-bar">
+        <span id="playerLabel">دانش‌آموز: مهمان</span>
+        <span id="progressLabel">سؤال ۱ از ۱۰</span>
+        <span id="scoreLabel">امتیاز: ۰</span>
+      </div>
+      <div class="question-box" id="questionText"></div>
+      <div class="group-hint" id="groupHint"></div>
+      <div class="flower-groups" id="flowerGroups" aria-label="نمایش دسته‌های گل"></div>
       <div class="options-grid" id="optionsGrid"></div>
       <div class="feedback" id="feedback"></div>
     </section>
 
     <section class="screen" id="endScreen">
-      <div class="result-box">
-        <h2 id="endTitle">آفرین!</h2>
-        <p class="status" id="endSummary"></p>
-        <p class="salawat">هدیه به امام زمان صلوات</p>
-        <div class="actions-row">
-          <button class="btn-primary" id="restartBtn" type="button">بازی دوباره</button>
-          <button class="pill" id="changeNameBtn" type="button">تغییر نام</button>
-        </div>
+      <div class="end-box">
+        <div class="end-title" id="endTitle">آفرین! بازی تمام شد</div>
+        <div class="end-score" id="endScore"></div>
+        <button class="btn-primary" id="replayBtn" type="button">بازی دوباره</button>
       </div>
     </section>
 
     <footer class="footer">
-      آموزش همراه با بازی • هدیه به امام زمان صلوات<br />
-      طراح: شاداب قاسمیان
+      طراح: شاداب قاسمیان • نسخه v6
     </footer>
   </main>
 
   <script>
-    const birdThemes = ["🐦", "🦜", "🕊️", "🦉", "🦆", "🦢", "🦩", "🦚", "🐥"];
-    const totalQuestions = 10;
-    const faNum = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    const TABLE_FACTOR = 4;
 
-    let audioCtx = null;
-    let noiseBuffer = null;
-    let soundEnabled = true;
-    let themeIndex = 0;
-    let playerName = "بازیکن";
-    let score = 0;
-    let qIndex = 0;
-    let locked = false;
-    let hadMistake = false;
+    const FLOWER_BY_MULTIPLIER = {
+      1: { icon: "🌸", name: "شکوفه" },
+      2: { icon: "🌹", name: "گل رز" },
+      3: { icon: "🌻", name: "آفتابگردان" },
+      4: { icon: "🌷", name: "لاله" },
+      5: { icon: "🌼", name: "گل بابونه" },
+      6: { icon: "🌺", name: "گل ختمی" },
+      7: { icon: "💐", name: "دسته گل" },
+      8: { icon: "🪷", name: "نیلوفر" },
+      9: { icon: "🪻", name: "سنبل" },
+      10: { icon: "🏵️", name: "گل آفتابی" }
+    };
+
+    const faNum = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+    document.title = `بازی جدول ضرب ${faNum(TABLE_FACTOR)}`;
+    document.getElementById("gameTitle").textContent = `بازی جدول ضرب ${faNum(TABLE_FACTOR)}`;
+
+    let studentName = "مهمان";
     let questions = [];
+    let qIdx = 0;
+    let score = 0;
+    let firstTry = true;
+    let locked = false;
 
-    const startScreen = document.getElementById("startScreen");
-    const gameScreen = document.getElementById("gameScreen");
-    const endScreen = document.getElementById("endScreen");
-    const playerInput = document.getElementById("playerInput");
-    const hud = document.getElementById("hud");
-    const questionText = document.getElementById("questionText");
-    const groupCaption = document.getElementById("groupCaption");
-    const groupsArea = document.getElementById("groupsArea");
-    const optionsGrid = document.getElementById("optionsGrid");
-    const feedback = document.getElementById("feedback");
-    const soundBtn = document.getElementById("soundBtn");
-    const themeBtn = document.getElementById("themeBtn");
-
-    /* --- افکت ریزش جشن (Confetti) --- */
     const canvas = document.getElementById("confettiCanvas");
-    const ctx2d = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d");
     let particles = [];
     let animId = null;
 
@@ -408,127 +357,142 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    function launchConfetti(count = 85) {
-      const colors = ["#0ea5e9", "#ec4899", "#f59e0b", "#16a34a", "#a855f7", "#ef4444", "#fde047"];
-      for (let i = 0; i < count; i++) {
+    function launchConfetti() {
+      const colors = ["#0ea5e9", "#ec4899", "#f59e0b", "#16a34a", "#a855f7", "#ef4444"];
+      for (let i = 0; i < 120; i++) {
         particles.push({
           x: Math.random() * canvas.width,
-          y: -20 - Math.random() * 140,
+          y: -15 - Math.random() * 140,
           w: 7 + Math.random() * 7,
-          h: 10 + Math.random() * 10,
-          vx: (Math.random() - 0.5) * 3.5,
-          vy: 2.8 + Math.random() * 4.5,
+          h: 6 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 5,
+          vy: 2.5 + Math.random() * 4.5,
           rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.22,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          alpha: 1
+          vr: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
         });
       }
-      if (!animId) tickConfetti();
-    }
+      if (animId) cancelAnimationFrame(animId);
 
-    function tickConfetti() {
-      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vRot;
-        if (p.y > canvas.height * 0.78) p.alpha -= 0.03;
-
-        ctx2d.save();
-        ctx2d.globalAlpha = Math.max(0, p.alpha);
-        ctx2d.translate(p.x, p.y);
-        ctx2d.rotate(p.rot);
-        ctx2d.fillStyle = p.color;
-        ctx2d.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx2d.restore();
-      });
-
-      particles = particles.filter(p => p.y < canvas.height + 30 && p.alpha > 0.02);
-      if (particles.length > 0) {
-        animId = requestAnimationFrame(tickConfetti);
-      } else {
-        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
-        animId = null;
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        particles = particles.filter((p) => p.y < canvas.height + 20);
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(loop);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          animId = null;
+        }
       }
+      loop();
     }
 
-    /* --- صدا --- */
-    function ensureAudio() {
-      if (!soundEnabled) return null;
+    let audioCtx = null;
+    let masterGain = null;
+
+    function getAudioCtx() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+        const compressor = audioCtx.createDynamicsCompressor();
+        compressor.threshold.value = -8;
+        compressor.knee.value = 18;
+        compressor.ratio.value = 10;
+        compressor.attack.value = 0.002;
+        compressor.release.value = 0.2;
 
-      if (!noiseBuffer) {
-        const length = Math.floor(audioCtx.sampleRate * 0.35);
-        noiseBuffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 3.0;
+
+        compressor.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        audioCtx._input = compressor;
       }
+      if (audioCtx.state === "suspended") audioCtx.resume();
       return audioCtx;
     }
 
-    function playClap(delay = 0, volume = 0.45) {
-      const ctx = ensureAudio();
-      if (!ctx || !noiseBuffer) return;
-      const start = ctx.currentTime + delay;
-      const src = ctx.createBufferSource();
-      src.buffer = noiseBuffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.setValueAtTime(1650, start);
-      filter.Q.setValueAtTime(1.1, start);
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(volume, start + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.11);
-      src.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      src.start(start);
-      src.stop(start + 0.12);
+    function playApplause() {
+      const ac = getAudioCtx();
+      if (!ac) return;
+      const now = ac.currentTime;
+
+      const claps = [0, 0.08, 0.16, 0.25, 0.35, 0.45, 0.56, 0.67, 0.79, 0.92];
+      claps.forEach((offset, idx) => {
+        const dur = idx === claps.length - 1 ? 0.35 : 0.1;
+        const bufSize = Math.floor(ac.sampleRate * dur);
+        const buf = ac.createBuffer(1, bufSize, ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+        }
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+
+        const filter = ac.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 2100;
+        filter.Q.value = 0.7;
+
+        const gain = ac.createGain();
+        gain.gain.setValueAtTime(1.6, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.02, now + offset + dur);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ac._input);
+        src.start(now + offset);
+      });
+
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.linearRampToValueAtTime(0.45, now + i * 0.08 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.45);
+
+        osc.connect(gain);
+        gain.connect(ac._input);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.48);
+      });
     }
 
-    function playTone(freq, duration, type = "triangle", delay = 0, gainVal = 0.2) {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      const start = ctx.currentTime + delay;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, start);
-      gain.gain.setValueAtTime(0.001, start);
-      gain.gain.exponentialRampToValueAtTime(gainVal, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + duration + 0.02);
-    }
+    function playBuzzer() {
+      const ac = getAudioCtx();
+      if (!ac) return;
+      const now = ac.currentTime;
 
-    function playCheer() {
-      playClap(0.0, 0.45);
-      playClap(0.12, 0.42);
-      playClap(0.24, 0.48);
-      playClap(0.36, 0.5);
-      playTone(523.25, 0.16, "triangle", 0.02, 0.22);
-      playTone(659.25, 0.16, "triangle", 0.14, 0.22);
-      playTone(783.99, 0.26, "triangle", 0.26, 0.24);
-      playTone(1046.5, 0.38, "sine", 0.38, 0.2);
-    }
+      [0, 0.22].forEach((offset) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(190, now + offset);
+        osc.frequency.linearRampToValueAtTime(125, now + offset + 0.17);
 
-    function playWrong() {
-      playTone(300, 0.16, "sawtooth", 0, 0.16);
-      playTone(210, 0.24, "sawtooth", 0.15, 0.16);
-      playTone(155, 0.28, "triangle", 0.3, 0.16);
-    }
+        gain.gain.setValueAtTime(0.6, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.19);
 
-    /* --- منطق بازی --- */
-    function showScreen(el) {
-      [startScreen, gameScreen, endScreen].forEach(s => s.classList.remove("active"));
-      el.classList.add("active");
+        osc.connect(gain);
+        gain.connect(ac._input);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.2);
+      });
     }
 
     function shuffle(arr) {
@@ -540,136 +504,134 @@
       return copy;
     }
 
-    function buildQuestions() {
-      const base = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      return shuffle(base).slice(0, totalQuestions).map(mult => ({ mult, answer: mult * 6 }));
+    function buildThreeOptions(correct) {
+      const pool = [
+        correct - TABLE_FACTOR,
+        correct + TABLE_FACTOR,
+        correct - TABLE_FACTOR * 2,
+        correct + TABLE_FACTOR * 2,
+        correct - 2,
+        correct + 2,
+        correct - 1,
+        correct + 1
+      ].filter((n) => n > 0 && n <= 100 && n !== correct);
+
+      const unique = [...new Set(pool)];
+      const distractors = shuffle(unique).slice(0, 2);
+      return shuffle([correct, ...distractors]);
     }
 
-    function buildChoices(correct) {
-      const pool = [6, 12, 18, 24, 30, 36, 42, 48, 54, 60].filter(n => n !== correct);
-      const distractors = shuffle(pool).slice(0, 2);
-      return shuffle([correct, ...distractors]).sort((a, b) => a - b);
-    }
+    function renderFlowerGroups(groupCount, perGroup, flowerIcon) {
+      const container = document.getElementById("flowerGroups");
+      container.innerHTML = "";
+      for (let g = 0; g < groupCount; g++) {
+        const groupEl = document.createElement("div");
+        groupEl.className = "flower-group";
 
-    function renderGroups(count) {
-      const bird = birdThemes[themeIndex];
-      groupCaption.innerHTML = `تعداد دسته‌ها: <bdi>${faNum(count)}</bdi> دستهٔ <bdi>${faNum(6)}</bdi>تایی &nbsp;${bird}`;
-      groupsArea.innerHTML = "";
-      for (let i = 0; i < count; i++) {
-        const card = document.createElement("div");
-        card.className = "group-card";
-        for (let j = 0; j < 6; j++) {
-          const item = document.createElement("span");
-          item.textContent = bird;
-          card.appendChild(item);
-        }
-        groupsArea.appendChild(card);
+        const iconsEl = document.createElement("div");
+        iconsEl.className = "flower-icons";
+        iconsEl.textContent = flowerIcon.repeat(perGroup);
+
+        groupEl.appendChild(iconsEl);
+        container.appendChild(groupEl);
       }
+    }
+
+    function updateStatus() {
+      document.getElementById("playerLabel").textContent = `دانش‌آموز: ${studentName}`;
+      document.getElementById("progressLabel").textContent = `سؤال ${faNum(qIdx + 1)} از ${faNum(questions.length)}`;
+      document.getElementById("scoreLabel").textContent = `امتیاز: ${faNum(score)}`;
     }
 
     function renderQuestion() {
       locked = false;
-      hadMistake = false;
+      firstTry = true;
+      updateStatus();
+
+      const feedback = document.getElementById("feedback");
       feedback.textContent = "";
       feedback.className = "feedback";
 
-      const q = questions[qIndex];
-      hud.innerHTML = `بازیکن: ${playerName} | امتیاز: <bdi>${faNum(score)}</bdi> | سؤال <bdi>${faNum(qIndex + 1)}</bdi> از <bdi>${faNum(totalQuestions)}</bdi>`;
-      questionText.innerHTML = `<bdi>${faNum(q.mult)}</bdi> × <bdi>${faNum(6)}</bdi> =`;
-      renderGroups(q.mult);
+      const mult = questions[qIdx];
+      const ans = mult * TABLE_FACTOR;
+      const flower = FLOWER_BY_MULTIPLIER[mult] || { icon: "🌸", name: "گل" };
 
-      const choices = buildChoices(q.answer);
-      optionsGrid.innerHTML = "";
+      document.getElementById("questionText").innerHTML =
+        `<bdi>${faNum(mult)}</bdi> × <bdi>${faNum(TABLE_FACTOR)}</bdi> =`;
+      document.getElementById("groupHint").textContent =
+        `${faNum(mult)} دسته ${faNum(TABLE_FACTOR)}تایی ${flower.name}`;
+      renderFlowerGroups(mult, TABLE_FACTOR, flower.icon);
 
-      choices.forEach(val => {
+      const choices = buildThreeOptions(ans);
+      const grid = document.getElementById("optionsGrid");
+      grid.innerHTML = "";
+
+      choices.forEach((val) => {
         const btn = document.createElement("button");
-        btn.type = "button";
         btn.className = "option-btn";
-        btn.dataset.value = String(val);
+        btn.type = "button";
         btn.innerHTML = `<bdi>${faNum(val)}</bdi>`;
-        btn.addEventListener("click", () => handleAnswer(val, q.answer, btn));
-        optionsGrid.appendChild(btn);
+        btn.addEventListener("click", () => checkAnswer(val, ans, btn));
+        grid.appendChild(btn);
       });
     }
 
-    function handleAnswer(selected, correct, btn) {
+    function checkAnswer(selected, correct, btn) {
       if (locked) return;
-      ensureAudio();
+      const feedback = document.getElementById("feedback");
 
       if (selected === correct) {
         locked = true;
-        if (!hadMistake) score += 10;
-        const allBtns = [...optionsGrid.querySelectorAll("button")];
-        allBtns.forEach(b => { b.disabled = true; });
-        btn.classList.add("correct");
-        feedback.textContent = `آفرین ${playerName}! عالی جواب دادی 👏`;
+        btn.classList.add("ok");
+        document.querySelectorAll(".option-btn").forEach((b) => (b.disabled = true));
+
+        if (firstTry) score += 10;
+        updateStatus();
+
+        feedback.textContent = `آفرین ${studentName}! جواب درسته`;
         feedback.className = "feedback ok";
-        launchConfetti(85);
-        playCheer();
+
+        playApplause();
+        launchConfetti();
 
         setTimeout(() => {
-          qIndex += 1;
-          if (qIndex < totalQuestions) {
-            themeIndex = (themeIndex + 1) % birdThemes.length;
+          qIdx++;
+          if (qIdx < questions.length) {
             renderQuestion();
           } else {
-            showScreen(endScreen);
-            document.getElementById("endTitle").textContent = `پایان بازی، ${playerName}!`;
-            document.getElementById("endSummary").innerHTML = `امتیاز نهایی تو: <bdi>${faNum(score)}</bdi> از <bdi>${faNum(totalQuestions * 10)}</bdi>`;
-            launchConfetti(150);
-            playCheer();
+            document.getElementById("gameScreen").classList.remove("active");
+            document.getElementById("endScreen").classList.add("active");
+            document.getElementById("endTitle").textContent = `آفرین ${studentName}! بازی تمام شد`;
+            document.getElementById("endScore").textContent =
+              `امتیاز شما: ${faNum(score)} از ${faNum(questions.length * 10)}`;
           }
-        }, 1350);
+        }, 1600);
       } else {
-        hadMistake = true;
-        btn.classList.remove("wrong");
-        void btn.offsetWidth; // بازنشانی انیمیشن لرزش
-        btn.classList.add("wrong");
+        firstTry = false;
+        btn.classList.add("bad");
         btn.disabled = true;
         feedback.textContent = "دوباره تلاش کن";
         feedback.className = "feedback bad";
-        playWrong();
+        playBuzzer();
       }
     }
 
-    document.getElementById("startBtn").addEventListener("click", () => {
-      ensureAudio();
-      playerName = playerInput.value.trim() || "بازیکن";
+    function startGame() {
+      const rawName = document.getElementById("nameInput").value.trim();
+      studentName = rawName || "دانش‌آموز";
+      questions = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+      qIdx = 0;
       score = 0;
-      qIndex = 0;
-      themeIndex = 0;
-      questions = buildQuestions();
-      showScreen(gameScreen);
+
+      document.getElementById("startScreen").classList.remove("active");
+      document.getElementById("endScreen").classList.remove("active");
+      document.getElementById("gameScreen").classList.add("active");
+      getAudioCtx();
       renderQuestion();
-    });
+    }
 
-    document.getElementById("restartBtn").addEventListener("click", () => {
-      ensureAudio();
-      score = 0;
-      qIndex = 0;
-      themeIndex = 0;
-      questions = buildQuestions();
-      showScreen(gameScreen);
-      renderQuestion();
-    });
-
-    document.getElementById("changeNameBtn").addEventListener("click", () => {
-      showScreen(startScreen);
-      playerInput.focus();
-    });
-
-    themeBtn.addEventListener("click", () => {
-      themeIndex = (themeIndex + 1) % birdThemes.length;
-      if (gameScreen.classList.contains("active") && questions[qIndex]) {
-        renderGroups(questions[qIndex].mult);
-      }
-    });
-
-    soundBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? "🔊 صدا روشن" : "🔇 صدا خاموش";
-      if (soundEnabled) playCheer();
-    });
+    document.getElementById("startBtn").addEventListener("click", startGame);
+    document.getElementById("replayBtn").addEventListener("click", startGame);
   </script>
 </body>
 </html>
